@@ -38,7 +38,10 @@
     <div class="card"><div class="label">User-Agent</div><div class="value" id="ua">…</div></div>
     <div class="card"><div class="label">Браузер по UA</div><div class="value" id="browser">…</div><div class="note">Легко подделать, это заявка.</div></div>
     <div class="card"><div class="label">Платформа</div><div class="value" id="platform">…</div></div>
+    <div class="card"><div class="label">Архитектура CPU</div><div class="value" id="arch">…</div></div>
+    <div class="card"><div class="label">Модель устройства</div><div class="value" id="model">…</div></div>
     <div class="card"><div class="label">Часовой пояс</div><div class="value" id="tz">…</div></div>
+    <div class="card"><div class="label">Смещение UTC</div><div class="value" id="utc">…</div></div>
     <div class="card"><div class="label">Языки</div><div class="value" id="langs">…</div></div>
     <div class="card"><div class="label">CPU ядер</div><div class="value" id="cores">…</div><div class="note">Логические ядра.</div></div>
     <div class="card"><div class="label">Память устройства</div><div class="value" id="mem">…</div><div class="note">Chromium, округлено.</div></div>
@@ -46,16 +49,20 @@
     <div class="card"><div class="label">Окно</div><div class="value" id="viewport">…</div></div>
     <div class="card"><div class="label">Цветовой охват</div><div class="value" id="gamut">…</div><div class="note">sRGB, P3 или Rec2020.</div></div>
     <div class="card"><div class="label">Частота обновления</div><div class="value" id="hz">…</div><div class="note">Оценка по requestAnimationFrame.</div></div>
+    <div class="card"><div class="label">Ориентация</div><div class="value" id="orientation">…</div><div class="note">Портрет или ландшафт.</div></div>
+    <div class="card"><div class="label">Сенсорный ввод</div><div class="value" id="touch">…</div><div class="note">Максимум точек касания.</div></div>
     <div class="card"><div class="label">GPU (WebGL)</div><div class="value" id="gpu">…</div><div class="note">Vendor и Renderer, если отдаёт.</div></div>
     <div class="card"><div class="label">WebGL параметры</div><div class="value" id="glparams">…</div><div class="note">Max texture size и лимиты.</div></div>
     <div class="card"><div class="label">Canvas отпечаток</div><div class="value" id="canvas">…</div><div class="note">Хеш рендера, уникален для устройства.</div></div>
     <div class="card"><div class="label">Аудио отпечаток</div><div class="value" id="audio">…</div><div class="note">Sample rate и хеш осциллятора.</div></div>
     <div class="card"><div class="label">Шрифты</div><div class="value" id="fonts">…</div><div class="note">Наличие популярных шрифтов.</div></div>
-    <div class="card"><div class="label">IP-адрес</div><div class="value" id="ip">…</div><div class="note">Через внешний API.</div></div>
+    <div class="card"><div class="label">IP-адрес</div><div class="value" id="ip">…</div><div class="note">Через внешние API.</div></div>
     <div class="card"><div class="label">WebRTC IP-кандидаты</div><div class="value" id="webrtc">…</div><div class="note">Локальные и публичные адреса из ICE-кандидатов. Может быть скрыто браузером.</div></div>
     <div class="card"><div class="label">Сеть</div><div class="value" id="net">…</div><div class="note">Тип подключения и скорость.</div></div>
     <div class="card"><div class="label">Батарея</div><div class="value" id="battery">…</div><div class="note">Уровень и зарядка.</div></div>
-    <div class="card"><div class="label">Ориентация</div><div class="value" id="orientation">…</div><div class="note">Портрет или ландшафт.</div></div>
+    <div class="card"><div class="label">Куки</div><div class="value" id="cookies">…</div><div class="note">Включены или выключены.</div></div>
+    <div class="card"><div class="label">Do Not Track</div><div class="value" id="dnt">…</div><div class="note">Запрос на отказ от отслеживания.</div></div>
+    <div class="card"><div class="label">Безопасный контекст</div><div class="value" id="secure">…</div><div class="note">HTTPS или HTTP.</div></div>
   </div>
 
   <div class="row">
@@ -92,12 +99,39 @@ function browser(ua){
   return'не определить'
 }
 
+async function getIP(){
+  const apis = [
+    'https://api.ipify.org?format=json',
+    'https://api.my-ip.io/ip.json',
+    'https://ipapi.co/json/'
+  ];
+  for(let url of apis){
+    try{
+      const r = await fetch(url);
+      const d = await r.json();
+      if(d.ip) return d.ip;
+    }catch(e){}
+  }
+  return null;
+}
+
 function collect(){
   const ua=navigator.userAgent;
   set('ua',ua);
   set('browser',browser(ua),'warn');
   set('platform',navigator.platform||'недоступно','ok');
+  
+  if(navigator.userAgentData){
+    if(navigator.userAgentData.architecture) set('arch',navigator.userAgentData.architecture,'ok');
+    if(navigator.userAgentData.model) set('model',navigator.userAgentData.model,'ok');
+  }
+  if(!$('arch').textContent || $('arch').textContent==='…') set('arch','недоступно','bad');
+  if(!$('model').textContent || $('model').textContent==='…') set('model','недоступно','bad');
+
   set('tz',Intl.DateTimeFormat().resolvedOptions().timeZone||'недоступно','ok');
+  const offset = -new Date().getTimezoneOffset();
+  set('utc','UTC'+(offset>=0?'+':'-')+Math.abs(offset/60),'ok');
+
   set('langs',(navigator.languages||[navigator.language]).join(', '),'ok');
   set('cores',navigator.hardwareConcurrency?navigator.hardwareConcurrency+' шт.':'недоступно',navigator.hardwareConcurrency?'ok':'bad');
   set('mem',navigator.deviceMemory?navigator.deviceMemory+' ГБ':'недоступно',navigator.deviceMemory?'ok':'bad');
@@ -105,8 +139,16 @@ function collect(){
   set('viewport',innerWidth+'×'+innerHeight,'ok');
   set('gamut',matchMedia('(color-gamut: rec2020)').matches?'Rec2020':matchMedia('(color-gamut: p3)').matches?'P3':'sRGB','ok');
   set('orientation',screen.orientation?screen.orientation.type:'недоступно','ok');
+  set('touch',navigator.maxTouchPoints+' точек',navigator.maxTouchPoints>0?'ok':'warn');
 
-  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>set('ip',d.ip,'ok')).catch(()=>set('ip','не удалось','bad'));
+  set('cookies',navigator.cookieEnabled?'Включены':'Выключены',navigator.cookieEnabled?'ok':'bad');
+  set('dnt',navigator.doNotTrack==='1'?'Включен':'Выключен',navigator.doNotTrack==='1'?'warn':'ok');
+  set('secure',window.isSecureContext?'HTTPS':'HTTP (небезопасно)',window.isSecureContext?'ok':'bad');
+
+  getIP().then(ip=>{
+    if(ip) set('ip', ip, 'ok');
+    else set('ip', 'не удалось получить', 'bad');
+  });
 
   if(navigator.connection){
     const c=navigator.connection;
@@ -203,7 +245,7 @@ function webrtcIPs(){
     pc.onicecandidate=e=>{
       if(!e.candidate||!e.candidate.candidate)return;
       const m=e.candidate.candidate.match(IP);
-      if(m)found.add(m[0]);
+      if(m && m[0].indexOf('.local') === -1) found.add(m[0]);
     };
 
     pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(()=>{});
