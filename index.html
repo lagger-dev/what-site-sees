@@ -2,92 +2,99 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Что видит сайт о тебе</title>
 <style>
   :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e6e9ef;--muted:#8b93a1;--accent:#6ee7b7;--warn:#fbbf24;--bad:#f87171}
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:32px 16px 64px}
-  .wrap{max-width:1100px;margin:0 auto}
-  h1{font-size:24px;margin:0 0 4px}
-  .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-  .card .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-  .card .value{font-size:15px;margin-top:4px;word-break:break-word}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:24px 12px 48px;-webkit-text-size-adjust:100%}
+  .wrap{max-width:1200px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:600px){.grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .card .label{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .card .value{font-size:14px;margin-top:4px;word-break:break-word}
   .value.ok{color:var(--accent)}
   .value.warn{color:var(--warn)}
   .value.bad{color:var(--bad)}
-  .note{color:var(--muted);font-size:12px;margin-top:6px}
+  .note{color:var(--muted);font-size:11px;margin-top:6px}
   .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  button{background:#1f2430;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+  button{background:#1f2430;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:13px;cursor:pointer;flex:1;min-width:140px}
   button:hover{border-color:var(--accent)}
-  .footer{color:var(--muted);font-size:13px;margin-top:32px;line-height:1.6}
+  .footer{color:var(--muted);font-size:12px;margin-top:32px;line-height:1.6;text-align:center}
   .footer a{color:var(--accent);text-decoration:none}
-  .footer a:hover{text-decoration:underline}
-  .section-title{font-size:16px;margin:24px 0 8px;color:var(--muted)}
+  .section-title{font-size:15px;margin:20px 0 8px;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Что сайт видит о тебе</h1>
-  <p class="sub">Максимальный сбор данных без разрешений. Кнопки ниже открывают доступ к устройствам.</p>
+  <p class="sub">Максимальный сбор данных без разрешений. Работает на ПК и смартфонах.</p>
 
-  <div class="section-title">Без разрешений</div>
+  <div class="section-title">Устройство и Система</div>
   <div class="grid">
     <div class="card"><div class="label">User-Agent</div><div class="value" id="ua">…</div></div>
     <div class="card"><div class="label">Браузер по UA</div><div class="value" id="browser">…</div></div>
     <div class="card"><div class="label">Платформа</div><div class="value" id="platform">…</div></div>
     <div class="card"><div class="label">Архитектура CPU</div><div class="value" id="arch">…</div></div>
     <div class="card"><div class="label">Модель устройства</div><div class="value" id="model">…</div></div>
-    <div class="card"><div class="label">Часовой пояс</div><div class="value" id="tz">…</div></div>
-    <div class="card"><div class="label">Смещение UTC</div><div class="value" id="utc">…</div></div>
     <div class="card"><div class="label">Языки</div><div class="value" id="langs">…</div></div>
     <div class="card"><div class="label">CPU ядер</div><div class="value" id="cores">…</div></div>
     <div class="card"><div class="label">Память устройства</div><div class="value" id="mem">…</div></div>
-    <div class="card"><div class="label">Экран (разрешение)</div><div class="value" id="screen">…</div></div>
-    <div class="card"><div class="label">Экран (доступно)</div><div class="value" id="screenAvail">…</div></div>
-    <div class="card"><div class="label">Сдвиг окна (availLeft/Top)</div><div class="value" id="screenPos">…</div></div>
-    <div class="card"><div class="label">Цветовая глубина</div><div class="value" id="colorDepth">…</div></div>
-    <div class="card"><div class="label">Плотность пикселей</div><div class="value" id="dpr">…</div></div>
-    <div class="card"><div class="label">Окно</div><div class="value" id="viewport">…</div></div>
-    <div class="card"><div class="label">Цветовой охват</div><div class="value" id="gamut">…</div></div>
-    <div class="card"><div class="label">Темная тема ОС</div><div class="value" id="darkMode">…</div></div>
-    <div class="card"><div class="label">Уменьшение анимаций</div><div class="value" id="reducedMotion">…</div></div>
-    <div class="card"><div class="label">Контрастность ОС</div><div class="value" id="contrast">…</div></div>
-    <div class="card"><div class="label">Частота обновления</div><div class="value" id="hz">…</div></div>
+    <div class="card"><div class="label">Батарея</div><div class="value" id="battery">…</div></div>
+    <div class="card"><div class="label">Приватный режим</div><div class="value" id="incognito">…</div></div>
+  </div>
+
+  <div class="section-title">Экран и Сенсоры</div>
+  <div class="grid">
+    <div class="card"><div class="label">Разрешение</div><div class="value" id="screen">…</div></div>
+    <div class="card"><div class="label">Окно (Viewport)</div><div class="value" id="viewport">…</div></div>
+    <div class="card"><div class="label">Плотность (DPR)</div><div class="value" id="dpr">…</div></div>
     <div class="card"><div class="label">Ориентация</div><div class="value" id="orientation">…</div></div>
     <div class="card"><div class="label">Сенсорный ввод</div><div class="value" id="touch">…</div></div>
-    
+    <div class="card"><div class="label">Тип указателя</div><div class="value" id="pointer">…</div></div>
+    <div class="card"><div class="label">Наведение</div><div class="value" id="hover">…</div></div>
+    <div class="card"><div class="label">Гироскоп (Датчики)</div><div class="value" id="sensors">…</div></div>
+    <div class="card"><div class="label">Частота обновления</div><div class="value" id="hz">…</div></div>
+    <div class="card"><div class="label">Цветовой охват</div><div class="value" id="gamut">…</div></div>
+    <div class="card"><div class="label">HDR</div><div class="value" id="hdr">…</div></div>
+    <div class="card"><div class="label">Темная тема</div><div class="value" id="darkMode">…</div></div>
+  </div>
+
+  <div class="section-title">Сеть и Железо</div>
+  <div class="grid">
+    <div class="card"><div class="label">IP-адрес</div><div class="value" id="ip">…</div></div>
+    <div class="card"><div class="label">WebRTC IP</div><div class="value" id="webrtc">…</div></div>
+    <div class="card"><div class="label">Тип сети</div><div class="value" id="net">…</div><div class="note">4G, 5G, Wi-Fi.</div></div>
+    <div class="card"><div class="label">Скорость сети</div><div class="value" id="netspeed">…</div><div class="note">Оценка по downlink.</div></div>
     <div class="card"><div class="label">GPU (WebGL)</div><div class="value" id="gpu">…</div></div>
-    <div class="card"><div class="label">WebGL буферы</div><div class="value" id="glbuffers">…</div></div>
-    <div class="card"><div class="label">Canvas (глубокий хеш)</div><div class="value" id="canvas">…</div></div>
+    <div class="card"><div class="label">Виртуализация</div><div class="value" id="vm">…</div></div>
+    <div class="card"><div class="label">Canvas (глубокий)</div><div class="value" id="canvas">…</div></div>
     <div class="card"><div class="label">Аудио отпечаток</div><div class="value" id="audio">…</div></div>
-    <div class="card"><div class="label">Шрифты</div><div class="value" id="fonts">…</div></div>
     <div class="card"><div class="label">Кодеки Видео</div><div class="value" id="videoCodecs">…</div></div>
     <div class="card"><div class="label">Кодеки Аудио</div><div class="value" id="audioCodecs">…</div></div>
     <div class="card"><div class="label">Web Workers (макс)</div><div class="value" id="workers">…</div></div>
-    <div class="card"><div class="label">Поддержка API</div><div class="value" id="apis">…</div></div>
-    
-    <div class="card"><div class="label">IP-адрес</div><div class="value" id="ip">…</div></div>
-    <div class="card"><div class="label">WebRTC IP</div><div class="value" id="webrtc">…</div></div>
-    <div class="card"><div class="label">Сеть</div><div class="value" id="net">…</div></div>
-    <div class="card"><div class="label">Батарея</div><div class="value" id="battery">…</div></div>
+  </div>
+
+  <div class="section-title">Софт и Защита</div>
+  <div class="grid">
+    <div class="card"><div class="label">Часовой пояс</div><div class="value" id="tz">…</div></div>
+    <div class="card"><div class="label">Смещение UTC</div><div class="value" id="utc">…</div></div>
     <div class="card"><div class="label">Куки</div><div class="value" id="cookies">…</div></div>
     <div class="card"><div class="label">Do Not Track</div><div class="value" id="dnt">…</div></div>
     <div class="card"><div class="label">Безопасный контекст</div><div class="value" id="secure">…</div></div>
-    <div class="card"><div class="label">Время с запуска</div><div class="value" id="uptime">…</div></div>
-    <div class="card"><div class="label">ОЗУ (оценка)</div><div class="value" id="jsHeap">…</div></div>
-    
-    <div class="card"><div class="label">Приватный режим</div><div class="value" id="incognito">…</div></div>
     <div class="card"><div class="label">AdBlock / Блокировщик</div><div class="value" id="adblock">…</div></div>
-    <div class="card"><div class="label">Расширения (MetaMask и др)</div><div class="value" id="extensions">…</div></div>
+    <div class="card"><div class="label">Расширения (MetaMask)</div><div class="value" id="extensions">…</div></div>
+    <div class="card"><div class="label">Поддержка API</div><div class="value" id="apis">…</div></div>
+    <div class="card"><div class="label">ОЗУ (оценка)</div><div class="value" id="jsHeap">…</div></div>
   </div>
 
   <div class="row">
-    <button id="btnDevices">Запросить устройства</button>
+    <button id="btnDevices">Запросить устройства (Камера/Микрофон)</button>
     <button id="btnWebGPU">Проверить WebGPU</button>
-    <button id="btnRefresh">Обновить</button>
+    <button id="btnRefresh">Обновить данные</button>
   </div>
 
   <div class="section-title">С разрешением</div>
@@ -141,6 +148,15 @@ async function getEntropy() {
   }
 }
 
+function checkSensors() {
+  const sensors = [];
+  if ('Gyroscope' in window) sensors.push('Гироскоп');
+  if ('Accelerometer' in window) sensors.push('Акселерометр');
+  if ('Magnetometer' in window) sensors.push('Магнитометр');
+  if ('AmbientLightSensor' in window) sensors.push('Свет');
+  set('sensors', sensors.length ? sensors.join(', ') : 'Недоступны (нет API)', sensors.length ? 'ok' : 'bad');
+}
+
 function checkAdblock(){
   const el = document.createElement('div');
   el.className = 'ad-banner adsbox pub_300x250';
@@ -162,6 +178,7 @@ function checkExtensions(){
   if (window._gaq) ext.push('Google Analytics Classic');
   if (typeof window.installTrigger !== 'undefined') ext.push('Firefox');
   if (document.documentElement.getAttribute('data-turbolinks')) ext.push('Turbolinks');
+  if (window.chrome && window.chrome.webstore) ext.push('Chrome Web Store');
   set('extensions', ext.length ? ext.join(', ') : 'Не обнаружены', ext.length ? 'warn' : 'ok');
 }
 
@@ -176,12 +193,14 @@ function getCodecs(){
   if(v.canPlayType('video/webm; codecs="vp9"')) vList.push('VP9');
   if(v.canPlayType('video/mp4; codecs="av01.0.05M.08"')) vList.push('AV1');
   if(v.canPlayType('video/ogg; codecs="theora"')) vList.push('Theora');
+  if(v.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"')) vList.push('HEVC (H.265)');
   
   if(a.canPlayType('audio/mpeg')) aList.push('MP3');
   if(a.canPlayType('audio/mp4; codecs="mp4a.40.2"')) aList.push('AAC');
   if(a.canPlayType('audio/ogg; codecs="opus"')) aList.push('Opus');
   if(a.canPlayType('audio/ogg; codecs="vorbis"')) aList.push('Vorbis');
   if(a.canPlayType('audio/wav; codecs="1"')) aList.push('WAV');
+  if(a.canPlayType('audio/flac')) aList.push('FLAC');
 
   set('videoCodecs', vList.length ? vList.join(', ') : 'не поддерживаются', vList.length ? 'ok' : 'bad');
   set('audioCodecs', aList.length ? aList.join(', ') : 'не поддерживаются', aList.length ? 'ok' : 'bad');
@@ -201,6 +220,12 @@ function checkAPIs(){
   if (window.indexedDB) list.push('IndexedDB');
   if (navigator.serviceWorker) list.push('Service Worker');
   if (window.WebAssembly) list.push('WebAssembly');
+  if (navigator.serial) list.push('Serial');
+  if (navigator.hid) list.push('HID');
+  if (navigator.wakeLock) list.push('Wake Lock');
+  if (navigator.credentials) list.push('Credentials');
+  if (window.PaymentRequest) list.push('Payment Request');
+  if (navigator.virtualKeyboard) list.push('Virtual Keyboard');
   
   set('apis', list.length ? list.join(', ') : 'базовый набор', list.length > 3 ? 'ok' : 'warn');
 }
@@ -223,7 +248,7 @@ async function maxWorkers() {
     });
   };
 
-  for(let i=1; i<=32; i++){
+  for(let i=1; i<=16; i++){
     if(await test()) max = i;
     else break;
   }
@@ -267,19 +292,17 @@ function collect(){
   set('mem',navigator.deviceMemory?navigator.deviceMemory+' ГБ':'недоступно',navigator.deviceMemory?'ok':'bad');
   
   set('screen',screen.width+'×'+screen.height,'ok');
-  set('screenAvail',screen.availWidth+'×'+screen.availHeight,'ok');
-  set('screenPos','Left: '+screen.availLeft+', Top: '+screen.availTop,'ok');
-  set('colorDepth',screen.colorDepth+' бит','ok');
-  set('dpr','DPR '+ (window.devicePixelRatio||1),'ok');
   set('viewport',innerWidth+'×'+innerHeight,'ok');
+  set('dpr','DPR '+ (window.devicePixelRatio||1),'ok');
   
   set('gamut',matchMedia('(color-gamut: rec2020)').matches?'Rec2020':matchMedia('(color-gamut: p3)').matches?'P3':'sRGB','ok');
+  set('hdr',matchMedia('(dynamic-range: high)').matches?'HDR (High)':'SDR','ok');
   set('darkMode',matchMedia('(prefers-color-scheme: dark)').matches?'Темная':'Светлая','ok');
-  set('reducedMotion',matchMedia('(prefers-reduced-motion: reduce)').matches?'Включено':'Выключено','ok');
-  set('contrast',matchMedia('(prefers-contrast: more)').matches?'Высокая':'Обычная','ok');
   
   set('orientation',screen.orientation?screen.orientation.type:'недоступно','ok');
   set('touch',navigator.maxTouchPoints+' точек',navigator.maxTouchPoints>0?'ok':'warn');
+  set('pointer',matchMedia('(pointer: fine)').matches?'Точный (Мышь)':'Грубый (Палец)','ok');
+  set('hover',matchMedia('(hover: hover)').matches?'Поддерживается':'Не поддерживается','ok');
 
   set('cookies',navigator.cookieEnabled?'Включены':'Выключены',navigator.cookieEnabled?'ok':'bad');
   set('dnt',navigator.doNotTrack==='1'?'Включен':'Выключен',navigator.doNotTrack==='1'?'warn':'ok');
@@ -292,8 +315,12 @@ function collect(){
 
   if(navigator.connection){
     const c=navigator.connection;
-    set('net',(c.effectiveType||'?')+', '+(c.downlink||'?')+' Мбит/с, RTT '+(c.rtt||'?')+' мс','ok');
-  }else set('net','недоступно','bad');
+    set('net',(c.effectiveType||'?').toUpperCase()+', downlink '+(c.downlink||'?')+' Мбит/с','ok');
+    set('netspeed',(c.downlink||'?')+' Мбит/с, RTT '+(c.rtt||'?')+' мс','ok');
+  }else {
+    set('net','недоступно','bad');
+    set('netspeed','недоступно','bad');
+  }
 
   if(navigator.getBattery){
     navigator.getBattery().then(b=>{
@@ -301,11 +328,6 @@ function collect(){
     }).catch(()=>set('battery','ошибка','bad'));
   }else set('battery','недоступно','bad');
 
-  if(performance && performance.now){
-    const sec = Math.floor(performance.now()/1000);
-    set('uptime', Math.floor(sec/60)+' мин '+(sec%60)+' сек', 'ok');
-  }
-  
   if(performance && performance.memory){
     set('jsHeap', Math.round(performance.memory.usedJSHeapSize/1048576)+' МБ / '+Math.round(performance.memory.jsHeapSizeLimit/1048576)+' МБ', 'ok');
   }else{
@@ -315,7 +337,6 @@ function collect(){
   gpu();
   deepCanvas();
   audio();
-  fonts();
   hz();
   webrtcIPs();
   checkIncognito();
@@ -324,6 +345,20 @@ function collect(){
   getCodecs();
   checkAPIs();
   maxWorkers();
+  checkVM();
+  checkSensors();
+}
+
+function checkVM(){
+  const gl = document.createElement('canvas').getContext('webgl');
+  let renderer = '';
+  if (gl) {
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    if (dbg) renderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+  }
+  
+  const isVM = /(VirtualBox|VMware|Parallels|QEMU|Virtual Machine|Hyper-V)/i.test(renderer);
+  set('vm', isVM ? 'Обнаружена виртуалка (' + renderer + ')' : 'Не обнаружена', isVM ? 'warn' : 'ok');
 }
 
 function checkIncognito(){
@@ -340,12 +375,11 @@ function gpu(){
   try{
     const c=document.createElement('canvas');
     const gl=c.getContext('webgl')||c.getContext('experimental-webgl');
-    if(!gl){set('gpu','WebGL недоступен','bad');set('glbuffers','недоступно','bad');return}
+    if(!gl){set('gpu','WebGL недоступен','bad');return}
     const d=gl.getExtension('WEBGL_debug_renderer_info');
     if(d){
       set('gpu',gl.getParameter(d.UNMASKED_VENDOR_WEBGL)+' / '+gl.getParameter(d.UNMASKED_RENDERER_WEBGL),'warn');
     }else set('gpu',gl.getParameter(gl.RENDERER)||'скрыто','warn');
-    set('glbuffers','Max Viewport: '+gl.getParameter(gl.MAX_VIEWPORT_DIMS)+', Max Renderbuffer: '+gl.getParameter(gl.MAX_RENDERBUFFER_SIZE),'ok');
   }catch(e){set('gpu','ошибка','bad')}
 }
 
@@ -354,26 +388,9 @@ function audio(){
     const AC=window.AudioContext||window.webkitAudioContext;
     if(!AC){set('audio','Web Audio недоступен','bad');return}
     const ctx=new AC();
-    set('audio','Sample rate: '+ctx.sampleRate+' Гц, каналов: '+(ctx.destination.maxChannelCount||'?'),'ok');
+    set('audio','Sample rate: '+ctx.sampleRate+' Гц','ok');
     ctx.close();
   }catch(e){set('audio','ошибка','bad')}
-}
-
-function fonts(){
-  const list=['Arial','Arial Black','Calibri','Cambria','Comic Sans MS','Consolas','Courier New','Georgia','Helvetica','Impact','Lucida Console','Segoe UI','Tahoma','Times New Roman','Trebuchet MS','Verdana','Roboto','Ubuntu','Menlo','Monaco'];
-  const base=['monospace','sans-serif','serif'];
-  const c=document.createElement('canvas');
-  const ctx=c.getContext('2d');
-  const w={};
-  base.forEach(f=>{ctx.font='72px '+f;w[f]=ctx.measureText('mmmMMM').width});
-  const found=list.filter(f=>{
-    const hit=base.some(b=>{
-      ctx.font='72px "'+f+'", '+b;
-      return ctx.measureText('mmmMMM').width!==w[b]
-    });
-    return hit
-  });
-  set('fonts',found.length+' из '+list.length+': '+found.slice(0,8).join(', ')+(found.length>8?'…':''),found.length?'ok':'warn');
 }
 
 function hz(){
@@ -418,8 +435,8 @@ async function webgpu(){
   try{
     const a=await navigator.gpu.requestAdapter();
     if(!a){set('webgpu','Адаптер не найден','bad');return}
-    set('webgpu','Адаптер есть, maxBufferSize: '+a.limits.maxBufferSize,'warn');
-  }catch(e){set('webgpu','ошибка: '+e.message,'bad')}
+    set('webgpu','Адаптер есть','warn');
+  }catch(e){set('webgpu','ошибка','bad')}
 }
 
 $('btnRefresh').addEventListener('click',collect);
