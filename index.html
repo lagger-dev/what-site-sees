@@ -115,18 +115,37 @@ async function getIP(){
   return null;
 }
 
+async function getEntropy() {
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    try {
+      const hints = await navigator.userAgentData.getHighEntropyValues([
+        'architecture', 'bitness', 'model', 'platformVersion', 'uaFullVersion'
+      ]);
+      
+      if (hints.architecture) set('arch', hints.architecture + (hints.bitness ? ' (' + hints.bitness + '-bit)' : ''), 'ok');
+      else set('arch', 'скрыто браузером', 'bad');
+      
+      if (hints.model) set('model', hints.model, 'ok');
+      else set('model', 'не определить (ПК)', 'warn');
+      
+    } catch(e) {
+      set('arch', 'ошибка', 'bad');
+      set('model', 'ошибка', 'bad');
+    }
+  } else {
+    if (navigator.oscpu) set('arch', navigator.oscpu, 'warn');
+    else set('arch', 'API недоступен', 'bad');
+    set('model', 'API недоступен', 'bad');
+  }
+}
+
 function collect(){
   const ua=navigator.userAgent;
   set('ua',ua);
   set('browser',browser(ua),'warn');
   set('platform',navigator.platform||'недоступно','ok');
   
-  if(navigator.userAgentData){
-    if(navigator.userAgentData.architecture) set('arch',navigator.userAgentData.architecture,'ok');
-    if(navigator.userAgentData.model) set('model',navigator.userAgentData.model,'ok');
-  }
-  if(!$('arch').textContent || $('arch').textContent==='…') set('arch','недоступно','bad');
-  if(!$('model').textContent || $('model').textContent==='…') set('model','недоступно','bad');
+  getEntropy();
 
   set('tz',Intl.DateTimeFormat().resolvedOptions().timeZone||'недоступно','ok');
   const offset = -new Date().getTimezoneOffset();
