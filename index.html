@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Что видит сайт о тебе</title>
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--text:#e6e9ef;--muted:#8b93a1;--accent:#6ee7b7;--warn:#fbbf24;--bad:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:32px 16px 64px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  .card .value{font-size:15px;margin-top:4px;word-break:break-word}
+  .value.ok{color:var(--accent)}
+  .value.warn{color:var(--warn)}
+  .value.bad{color:var(--bad)}
+  .note{color:var(--muted);font-size:12px;margin-top:6px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  button{background:#1f2430;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  .footer{color:var(--muted);font-size:13px;margin-top:32px;line-height:1.6}
+  .footer a{color:var(--accent);text-decoration:none}
+  .footer a:hover{text-decoration:underline}
+  .section-title{font-size:16px;margin:24px 0 8px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Что сайт видит о тебе</h1>
+  <p class="sub">Без разрешений собрано всё, что отдаёт браузер. Кнопки ниже открывают доступ к устройствам и дополнительным API.</p>
+
+  <div class="section-title">Без разрешений</div>
+  <div class="grid">
+    <div class="card"><div class="label">User-Agent</div><div class="value" id="ua">…</div></div>
+    <div class="card"><div class="label">Браузер по UA</div><div class="value" id="browser">…</div><div class="note">Легко подделать, это заявка.</div></div>
+    <div class="card"><div class="label">Платформа</div><div class="value" id="platform">…</div></div>
+    <div class="card"><div class="label">Часовой пояс</div><div class="value" id="tz">…</div></div>
+    <div class="card"><div class="label">Языки</div><div class="value" id="langs">…</div></div>
+    <div class="card"><div class="label">CPU ядер</div><div class="value" id="cores">…</div><div class="note">Логические ядра.</div></div>
+    <div class="card"><div class="label">Память устройства</div><div class="value" id="mem">…</div><div class="note">Chromium, округлено.</div></div>
+    <div class="card"><div class="label">Экран</div><div class="value" id="screen">…</div><div class="note">Разрешение и DPR.</div></div>
+    <div class="card"><div class="label">Окно</div><div class="value" id="viewport">…</div></div>
+    <div class="card"><div class="label">Цветовой охват</div><div class="value" id="gamut">…</div><div class="note">sRGB, P3 или Rec2020.</div></div>
+    <div class="card"><div class="label">Частота обновления</div><div class="value" id="hz">…</div><div class="note">Оценка по requestAnimationFrame.</div></div>
+    <div class="card"><div class="label">GPU (WebGL)</div><div class="value" id="gpu">…</div><div class="note">Vendor и Renderer, если отдаёт.</div></div>
+    <div class="card"><div class="label">WebGL параметры</div><div class="value" id="glparams">…</div><div class="note">Max texture size и лимиты.</div></div>
+    <div class="card"><div class="label">Canvas отпечаток</div><div class="value" id="canvas">…</div><div class="note">Хеш рендера, уникален для устройства.</div></div>
+    <div class="card"><div class="label">Аудио отпечаток</div><div class="value" id="audio">…</div><div class="note">Sample rate и хеш осциллятора.</div></div>
+    <div class="card"><div class="label">Шрифты</div><div class="value" id="fonts">…</div><div class="note">Наличие популярных шрифтов.</div></div>
+    <div class="card"><div class="label">IP-адрес</div><div class="value" id="ip">…</div><div class="note">Через внешний API.</div></div>
+    <div class="card"><div class="label">WebRTC IP-кандидаты</div><div class="value" id="webrtc">…</div><div class="note">Локальные и публичные адреса из ICE-кандидатов. Может быть скрыто браузером.</div></div>
+    <div class="card"><div class="label">Сеть</div><div class="value" id="net">…</div><div class="note">Тип подключения и скорость.</div></div>
+    <div class="card"><div class="label">Батарея</div><div class="value" id="battery">…</div><div class="note">Уровень и зарядка.</div></div>
+    <div class="card"><div class="label">Ориентация</div><div class="value" id="orientation">…</div><div class="note">Портрет или ландшафт.</div></div>
+  </div>
+
+  <div class="row">
+    <button id="btnDevices">Запросить устройства</button>
+    <button id="btnWebGPU">Проверить WebGPU</button>
+    <button id="btnRefresh">Обновить</button>
+  </div>
+
+  <div class="section-title">С разрешением</div>
+  <div class="grid">
+    <div class="card"><div class="label">Устройства ввода и вывода</div><div class="value" id="devices">…</div><div class="note">Микрофоны, камеры, динамики. До разрешения только количество.</div></div>
+    <div class="card"><div class="label">WebGPU</div><div class="value" id="webgpu">…</div><div class="note">Наличие адаптера и лимиты.</div></div>
+  </div>
+
+  <div class="footer">
+    Данные не отправляются на сервер, всё считается в браузере.
+    Многие параметры вместе образуют отпечаток браузера.
+    <br><br>
+    Автор: <a href="https://github.com/lagger-dev" target="_blank" rel="noopener">Владислав Кравчук</a>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const set=(id,t,c)=>{const e=$(id);e.textContent=t;e.className='value '+(c||'')};
+const hash=s=>{let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return(Math.abs(h)).toString(16)};
+
+function browser(ua){
+  if(/OPR\/|Opera/.test(ua))return'Opera';
+  if(/Edg\//.test(ua))return'Edge';
+  if(/Firefox\//.test(ua))return'Firefox';
+  if(/Chrome\//.test(ua))return'Chrome или Chromium';
+  if(/Safari\//.test(ua)&&!/Chrome/.test(ua))return'Safari';
+  return'не определить'
+}
+
+function collect(){
+  const ua=navigator.userAgent;
+  set('ua',ua);
+  set('browser',browser(ua),'warn');
+  set('platform',navigator.platform||'недоступно','ok');
+  set('tz',Intl.DateTimeFormat().resolvedOptions().timeZone||'недоступно','ok');
+  set('langs',(navigator.languages||[navigator.language]).join(', '),'ok');
+  set('cores',navigator.hardwareConcurrency?navigator.hardwareConcurrency+' шт.':'недоступно',navigator.hardwareConcurrency?'ok':'bad');
+  set('mem',navigator.deviceMemory?navigator.deviceMemory+' ГБ':'недоступно',navigator.deviceMemory?'ok':'bad');
+  set('screen',screen.width+'×'+screen.height+', DPR '+ (window.devicePixelRatio||1),'ok');
+  set('viewport',innerWidth+'×'+innerHeight,'ok');
+  set('gamut',matchMedia('(color-gamut: rec2020)').matches?'Rec2020':matchMedia('(color-gamut: p3)').matches?'P3':'sRGB','ok');
+  set('orientation',screen.orientation?screen.orientation.type:'недоступно','ok');
+
+  fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>set('ip',d.ip,'ok')).catch(()=>set('ip','не удалось','bad'));
+
+  if(navigator.connection){
+    const c=navigator.connection;
+    set('net',(c.effectiveType||'?')+', downlink '+(c.downlink||'?')+' Мбит/с, RTT '+(c.rtt||'?')+' мс','ok');
+  }else set('net','недоступно','bad');
+
+  if(navigator.getBattery){
+    navigator.getBattery().then(b=>{
+      set('battery',Math.round(b.level*100)+'%, '+(b.charging?'заряжается':'не заряжается'),'ok');
+    }).catch(()=>set('battery','ошибка','bad'));
+  }else set('battery','недоступно','bad');
+
+  gpu();
+  canvas();
+  audio();
+  fonts();
+  hz();
+  webrtcIPs();
+}
+
+function gpu(){
+  try{
+    const c=document.createElement('canvas');
+    const gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+    if(!gl){set('gpu','WebGL недоступен','bad');set('glparams','недоступно','bad');return}
+    const d=gl.getExtension('WEBGL_debug_renderer_info');
+    if(d){
+      set('gpu',gl.getParameter(d.UNMASKED_VENDOR_WEBGL)+' / '+gl.getParameter(d.UNMASKED_RENDERER_WEBGL),'warn');
+    }else set('gpu',gl.getParameter(gl.RENDERER)||'скрыто','warn');
+    set('glparams','Max texture: '+gl.getParameter(gl.MAX_TEXTURE_SIZE)+', Max varyings: '+gl.getParameter(gl.MAX_VARYING_VECTORS)+', Max vertex attribs: '+gl.getParameter(gl.MAX_VERTEX_ATTRIBS),'ok');
+  }catch(e){set('gpu','ошибка','bad')}
+}
+
+function canvas(){
+  try{
+    const c=document.createElement('canvas');
+    c.width=280;c.height=60;
+    const ctx=c.getContext('2d');
+    ctx.textBaseline='top';
+    ctx.font='14px Arial';
+    ctx.fillStyle='#f60';
+    ctx.fillRect(0,0,280,60);
+    ctx.fillStyle='#069';
+    ctx.fillText('Отпечаток браузера, Коллет',2,2);
+    ctx.fillStyle='rgba(102,204,0,0.7)';
+    ctx.fillText('Отпечаток браузера, Коллет',4,18);
+    const data=c.toDataURL();
+    set('canvas',hash(data),'warn');
+  }catch(e){set('canvas','ошибка','bad')}
+}
+
+function audio(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){set('audio','Web Audio недоступен','bad');return}
+    const ctx=new AC();
+    set('audio','Sample rate: '+ctx.sampleRate+' Гц, каналов: '+(ctx.destination.maxChannelCount||'?'),'ok');
+    ctx.close();
+  }catch(e){set('audio','ошибка','bad')}
+}
+
+function fonts(){
+  const list=['Arial','Arial Black','Calibri','Cambria','Comic Sans MS','Consolas','Courier New','Georgia','Helvetica','Impact','Lucida Console','Segoe UI','Tahoma','Times New Roman','Trebuchet MS','Verdana','Roboto','Ubuntu','Menlo','Monaco'];
+  const base=['monospace','sans-serif','serif'];
+  const c=document.createElement('canvas');
+  const ctx=c.getContext('2d');
+  const w={};
+  base.forEach(f=>{ctx.font='72px '+f;w[f]=ctx.measureText('mmmMMM').width});
+  const found=list.filter(f=>{
+    const hit=base.some(b=>{
+      ctx.font='72px "'+f+'", '+b;
+      return ctx.measureText('mmmMMM').width!==w[b]
+    });
+    return hit
+  });
+  set('fonts',found.length+' из '+list.length+': '+found.slice(0,8).join(', ')+(found.length>8?'…':''),found.length?'ok':'warn');
+}
+
+function hz(){
+  let last=performance.now(),n=0;
+  const f=now=>{n++;if(now-last>=1000){const h=Math.round(n*1000/(now-last));set('hz',h?'около '+h+' Гц':'не определить','warn');return}requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+
+function webrtcIPs(){
+  const el=$('webrtc');
+  const IP=/([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9]{1,4}(:[a-f0-9]{0,4}){2,7})/i;
+  const found=new Set();
+
+  try{
+    const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+    pc.createDataChannel('x');
+
+    pc.onicecandidate=e=>{
+      if(!e.candidate||!e.candidate.candidate)return;
+      const m=e.candidate.candidate.match(IP);
+      if(m)found.add(m[0]);
+    };
+
+    pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(()=>{});
+
+    setTimeout(()=>{
+      pc.close();
+      if(found.size===0){
+        el.textContent='не удалось получить (браузер скрывает)';
+        el.className='value bad';
+      }else{
+        el.textContent=Array.from(found).join(', ');
+        el.className='value warn';
+      }
+    },2500);
+  }catch(e){
+    el.textContent='WebRTC недоступен';
+    el.className='value bad';
+  }
+}
+
+function devices(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices){set('devices','API недоступен','bad');return}
+  navigator.mediaDevices.enumerateDevices().then(ds=>{
+    const c={audioinput:0,videoinput:0,audiooutput:0};
+    ds.forEach(d=>{if(c[d.kind]!==undefined)c[d.kind]++});
+    set('devices','Микрофоны: '+c.audioinput+', Камеры: '+c.videoinput+', Динамики: '+c.audiooutput,'warn');
+  }).catch(()=>set('devices','ошибка','bad'));
+}
+
+async function webgpu(){
+  if(!navigator.gpu){set('webgpu','WebGPU недоступен','bad');return}
+  try{
+    const a=await navigator.gpu.requestAdapter();
+    if(!a){set('webgpu','Адаптер не найден','bad');return}
+    set('webgpu','Адаптер есть, maxBufferSize: '+a.limits.maxBufferSize+', maxComputeWorkgroupSizeX: '+a.limits.maxComputeWorkgroupSizeX,'warn');
+  }catch(e){set('webgpu','ошибка: '+e.message,'bad')}
+}
+
+$('btnRefresh').addEventListener('click',collect);
+$('btnDevices').addEventListener('click',async()=>{
+  try{const s=await navigator.mediaDevices.getUserMedia({audio:true,video:true});s.getTracks().forEach(t=>t.stop());devices()}catch(e){set('devices','доступ не дан: '+e.message,'bad')}
+});
+$('btnWebGPU').addEventListener('click',webgpu);
+
+collect();
+devices();
+</script>
+</body>
+</html>
